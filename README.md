@@ -1,9 +1,52 @@
-# HireLens — AI Resume Screener
+# HireLens: AI Resume Screener
 
 Hire faster. Miss no great candidate.
 
-Static standalone demo: HTML/CSS/JS + localStorage. Deploy by dragging this folder to Netlify (site name suggestion: `mo-hirelens`).
+HireLens ranks candidates for each job, explains every score, and keeps the whole hiring pipeline in one place.
 
-Features: premium landing, login/signup + one-click demo HR/Hiring Manager/Interviewer, dashboard KPIs, jobs CRUD + public apply page, candidates ranked with AI score reasons/gaps/questions (demo rule-based, labelled), pipeline board, compare finalists, resume paste/upload (.txt), interview scheduling + feedback scorecards, reports funnel/source quality, team & simulated billing, integrations toggles, notifications, blind screening, AI criteria settings, CSV export.
+**Live demo:** https://mo-hirelens.netlify.app
 
-Honest limits: fictional demo data, data in one browser only, email/payments/integrations simulated and labelled, demo passwords — never use real ones. Production path: Next.js + Supabase (Auth/Postgres/RLS) + OpenAI/Claude server-side scoring + Stripe, keys in hosting env only, never in client code or chat.
+![HireLens landing page](docs/screenshot.png)
+
+## Features
+
+- **Jobs** with create, edit and delete, plus a public apply page
+- **Ranked candidates** with score reasons, gaps and suggested interview questions
+- **Pipeline board** and side-by-side finalist comparison
+- **Resume paste or upload** (.txt)
+- **Interview scheduling** with feedback scorecards
+- **Reports** on the hiring funnel and source quality
+- **Blind screening** and adjustable scoring criteria
+- **CSV export**, notifications, team and billing screens
+- **Role-based demo logins:** HR, Hiring Manager and Interviewer
+
+## Tech stack
+
+| Part | Used |
+| --- | --- |
+| Front end | HTML, CSS, vanilla JavaScript |
+| Data | Browser localStorage |
+| Hosting | Netlify (`netlify.toml` included) |
+
+## Run locally
+
+No build step.
+
+```bash
+git clone https://github.com/mo-a19/hirelens.git
+cd hirelens
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000 and pick a demo login.
+
+## Demo limits
+
+- Candidate scoring in this demo is rule-based and labelled as such.
+- All jobs and candidates are fictional.
+- Email, payments and integrations are simulated and labelled.
+- Demo passwords only. Never enter a real password.
+
+## Production path
+
+Next.js with Supabase (Auth, Postgres, row-level security), candidate scoring with OpenAI or Claude on the server, and Stripe billing. API keys live in hosting environment variables, never in client code.
